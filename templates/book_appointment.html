@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        header .title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .back-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+
+        .appointment-type-selector {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .type-option {
+            position: relative;
+            overflow: hidden;
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #fff;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .type-option:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+
+        .type-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .type-option .type-label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .type-option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #764ba2;
+        }
+
+        .type-option.selected .type-label {
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .info-box {
+            background: #f0f0ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            background-color: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 15px 20px;
+            margin-top: 30px;
+            width: 100%;
+            box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer a {
+            color: #ffdd57;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 991px) {
+            .container {
+                padding: 10px;
+            }
+
+            .booking-card {
+                padding: 30px;
+            }
+
+            .appointment-type-selector {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .booking-card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .Submit-btn,
+            .submit-btn {
+                padding: 14px;
+                font-size: 16px;
+            }
+        }
+
+        .info-box p {
+            color: #666;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="title">🚑 Ambulance Service</div>
+    </header>
+    <div class="container">
+        <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+        <div class="booking-card">
+            <h1>📅 Book Your Appointment</h1>
+            <p class="subtitle">Quick and easy appointment scheduling</p>
+
+            <div class="info-box">
+                <p><strong>✓ Available 24/7</strong> | <strong>✓ Expert Doctors</strong> | <strong>✓ Medical
+                        Team</strong></p>
+            </div>
+
+            <form method="POST" action="/appointment">
+                <div class="form-group">
+                    <label for="date">Select Date *</label>
+                    <input type="date" id="date" name="date" min="{{ today }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Appointment Type *</label>
+                    <div class="appointment-type-selector">
+                        <div class="type-option" data-value="General Checkup">
+                            <input type="radio" id="type1" name="type" value="General Checkup" required {{ 'checked' if
+                                selected_type=='General Checkup' else '' }}>
+                            <label for="type1" class="type-label">🩺 General Checkup</label>
+                        </div>
+                        <div class="type-option" data-value="Cardiac Screening">
+                            <input type="radio" id="type2" name="type" value="Cardiac Screening" required {{ 'checked'
+                                if selected_type=='Cardiac Screening' else '' }}>
+                            <label for="type2" class="type-label">❤️ Cardiac Screening</label>
+                        </div>
+                        <div class="type-option" data-value="Diabetes Monitoring">
+                            <input type="radio" id="type3" name="type" value="Diabetes Monitoring" required {{ 'checked'
+                                if selected_type=='Diabetes Monitoring' else '' }}>
+                            <label for="type3" class="type-label">🩸 Diabetes Monitoring</label>
+                        </div>
+                        <div class="type-option">
+                            <input type="radio" id="type4" name="type" value="Emergency Care" required>
+                            <label for="type4" class="type-label">🚨 Emergency Care</label>
+                        </div>
+                        <div class="type-option">
+                            <input type="radio" id="type5" name="type" value="Surgery Support" required>
+                            <label for="type5" class="type-label">🏥 Surgery Support</label>
+                        </div>
+                        <div class="type-option">
+                            <input type="radio" id="type6" name="type" value="Maternity Care" required>
+                            <label for="type6" class="type-label">🤰 Maternity Care</label>
+                        </div>
+                        <div class="type-option">
+                            <input type="radio" id="type7" name="type" value="Pediatric Care" required>
+                            <label for="type7" class="type-label">👶 Pediatric Care</label>
+                        </div>
+                        <div class="type-option" data-value="Trauma Care">
+                            <input type="radio" id="type8" name="type" value="Trauma Care" required {{ 'checked' if
+                                selected_type=='Trauma Care' else '' }}>
+                            <label for="type8" class="type-label">⚕️ Trauma Care</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">✓ Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>© 2026 Ambulance Service • Email: <a
+                href="mailto:support@ambulance-service.com">support@ambulance-service.com</a> • Tel: <a
+                href="tel:9502567687">9502567687</a></div>
+        <div>Responsive design for mobiles, tablets, laptops • Accessible booking experience.</div>
+    </footer>
+
+    <script>
+        const typeOptions = document.querySelectorAll('.type-option');
+
+        function selectType(option) {
+            typeOptions.forEach(item => item.classList.remove('selected'));
+            option.classList.add('selected');
+            const radio = option.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        }
+
+        typeOptions.forEach(option => {
+            const radio = option.querySelector('input[type="radio"]');
+            if (radio && radio.checked) option.classList.add('selected');
+            option.addEventListener('click', () => selectType(option));
+        });
+
+        const firstOption = document.querySelector('.type-option');
+        if (firstOption && !firstOption.classList.contains('selected')) {
+            selectType(firstOption);
+        }
+    </script>
+</body>
+
+</html>

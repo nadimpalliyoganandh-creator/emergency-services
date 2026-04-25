@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Appointment - Book Appointment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-header p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #3498db;
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(52, 152, 219, 0.2);
+            color: white;
+            border-left-color: #3498db;
+        }
+
+        .sidebar-menu .icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info .mobile {
+            font-weight: 500;
+            color: #2c3e50;
+            margin-right: 20px;
+        }
+
+        .btn-logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #c0392b;
+        }
+
+        .content-area {
+            padding: 30px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #5a6fd8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-menu li {
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .top-bar {
+                padding: 10px 20px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .page-header {
+                padding: 20px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+    <script>
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function () {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+        });
+    </script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🏥 Medical</h2>
+            <p>Appointment System</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="{{ url_for('home') }}"><span class="icon">🏠</span>Home</a></li>
+            <li><a href="{{ url_for('book') }}" class="active"><span class="icon">🚑</span>Book Appointment</a></li>
+            <li><a href="{{ url_for('appointment_types') }}"><span class="icon">📂</span>Appointment Types</a></li>
+            <li><a href="{{ url_for('logs') }}"><span class="icon">📋</span>Logs</a></li>
+            <li><a href="{{ url_for('logout') }}"><span class="icon">🚪</span>Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="user-info">
+                <span class="mobile">📱 {{ session.get('mobile', 'Unknown') }}</span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <div class="page-header">
+                <h1>� Book Appointment</h1>
+                <p>Schedule your medical consultation appointment</p>
+            </div>
+
+            <div class="booking-form">
+                <form method="POST" action="{{ url_for('book') }}">
+                    <div class="form-section">
+                        <h3>📋 Appointment Type</h3>
+                        <div class="form-group">
+                            <label for="appointment_type">Select Ambulance Type <span class="required">*</span></label>
+                            <select id="appointment_type" name="appointment_type" required>
+                                <option value="">Choose ambulance type...</option>
+                                <option value="Basic Ambulance">🚑 Basic Ambulance</option>
+                                <option value="ICU Ambulance">🏥 ICU Ambulance</option>
+                                <option value="Oxygen Ambulance">💨 Oxygen Ambulance</option>
+                                <option value="Cardiac Ambulance">❤️ Cardiac Ambulance</option>
+                                <option value="Trauma Ambulance">🚨 Trauma Ambulance</option>
+                                <option value="Neonatal Ambulance">👶 Neonatal Ambulance</option>
+                                <option value="Air Ambulance">🚁 Air Ambulance</option>
+                                <option value="Mortuary Ambulance">⚰️ Mortuary Ambulance</option>
+                                <option value="Neurological Ambulance">🧠 Neurological Ambulance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>👤 Patient Information</h3>
+                        <div class="form-group">
+                            <label for="patient_name">Patient Name <span class="required">*</span></label>
+                            <input type="text" id="patient_name" name="patient_name"
+                                placeholder="Enter patient full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mobile">Enter Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="mobile" name="mobile" value="" placeholder="Enter phone number"
+                                maxlength="10" required>
+                            <div class="help-text">Enter any mobile number to proceed with booking</div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>📍 Location Details</h3>
+                        <div class="form-group">
+                            <label for="pickup_location">Pickup Location <span class="required">*</span></label>
+                            <textarea id="pickup_location" name="pickup_location"
+                                placeholder="Enter pickup address with landmarks" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hospital_location">Hospital Location <span class="required">*</span></label>
+                            <textarea id="hospital_location" name="hospital_location"
+                                placeholder="Enter destination hospital address" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>📅 Schedule Details</h3>
+                        <div class="form-group">
+                            <label for="date">Pickup Date <span class="required">*</span></label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">🚑 Book Ambulance Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

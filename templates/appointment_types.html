@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Appointment - Appointment Types</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-header p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #3498db;
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(52, 152, 219, 0.2);
+            color: white;
+            border-left-color: #3498db;
+        }
+
+        .sidebar-menu .icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info .mobile {
+            font-weight: 500;
+            color: #2c3e50;
+            margin-right: 20px;
+        }
+
+        .btn-logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #c0392b;
+        }
+
+        .content-area {
+            padding: 30px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .type-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .type-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-color: #667eea;
+        }
+
+        .type-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .type-card h3 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .type-card p {
+            color: #7f8c8d;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .features-list {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 5px 0;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #667eea, #5a6fd8);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-menu li {
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .top-bar {
+                padding: 10px 20px;
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .page-header {
+                padding: 20px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .type-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🏥 Medical</h2>
+            <p>Appointment System</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="{{ url_for('home') }}"><span class="icon">🏠</span>Home</a></li>
+            <li><a href="{{ url_for('book') }}"><span class="icon">🚑</span>Book Appointment</a></li>
+            <li><a href="{{ url_for('appointment_types') }}" class="active"><span class="icon">📂</span>Appointment
+                    Types</a></li>
+            <li><a href="{{ url_for('logs') }}"><span class="icon">📋</span>Logs</a></li>
+            <li><a href="{{ url_for('logout') }}"><span class="icon">🚪</span>Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="user-info">
+                <span class="mobile">📱 {{ mobile }}</span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <div class="page-header">
+                <h1>� Appointment Types</h1>
+                <p>Choose the right consultation type for your medical needs</p>
+            </div>
+
+            <div class="types-grid">
+                <div class="type-card">
+                    <div class="type-icon">🩺</div>
+                    <h3>General Consultation</h3>
+                    <p>Basic check-up with a doctor for common health issues like fever, cold, minor injuries, and
+                        general health concerns.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Physical examination</li>
+                            <li>Vital signs check (BP, temperature, pulse)</li>
+                            <li>Basic diagnostic advice</li>
+                            <li>Prescription for common medications</li>
+                            <li>Health counseling and prevention tips</li>
+                            <li>Referral to specialists if needed</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book General Consultation</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">👨‍⚕️</div>
+                    <h3>Specialist Consultation</h3>
+                    <p>Appointment with specialized doctors for specific medical conditions requiring expert care and
+                        treatment.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Cardiologist (heart specialist)</li>
+                            <li>Dermatologist (skin specialist)</li>
+                            <li>Orthopedic (bones and joints)</li>
+                            <li>Neurologist (brain and nerves)</li>
+                            <li>Gynecologist (women's health)</li>
+                            <li>Pediatrician (children's health)</li>
+                            <li>Advanced diagnostic procedures</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Specialist Consultation</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">🚑</div>
+                    <h3>Emergency Appointment</h3>
+                    <p>For urgent medical situations requiring immediate doctor attention and emergency care services.
+                    </p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Immediate medical attention</li>
+                            <li>Emergency room access</li>
+                            <li>Critical care specialists</li>
+                            <li>Advanced life support</li>
+                            <li>Rapid diagnostic testing</li>
+                            <li>Emergency medication administration</li>
+                            <li>24/7 emergency response</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Emergency Appointment</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">🔁</div>
+                    <h3>Follow-up Appointment</h3>
+                    <p>Post-treatment check-ups to monitor recovery progress, adjust medications, and ensure proper
+                        healing.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Recovery progress assessment</li>
+                            <li>Medication adjustment</li>
+                            <li>Wound care evaluation</li>
+                            <li>Test results review</li>
+                            <li>Treatment effectiveness check</li>
+                            <li>Further treatment planning</li>
+                            <li>Discharge planning</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Follow-up Appointment</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">🧪</div>
+                    <h3>Diagnostic Appointment</h3>
+                    <p>Specialized appointments for various medical tests and diagnostic procedures to identify health
+                        conditions.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Blood tests (CBC, biochemistry)</li>
+                            <li>X-ray and imaging studies</li>
+                            <li>MRI and CT scans</li>
+                            <li>Ultrasound examinations</li>
+                            <li>ECG and heart monitoring</li>
+                            <li>Endoscopy procedures</li>
+                            <li>Laboratory testing services</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Diagnostic Appointment</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">💉</div>
+                    <h3>Vaccination Appointment</h3>
+                    <p>Immunization services for preventive healthcare including routine vaccines and travel
+                        vaccinations.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>COVID-19 vaccination</li>
+                            <li>Seasonal flu shots</li>
+                            <li>Childhood immunization</li>
+                            <li>Travel vaccinations</li>
+                            <li>Adult booster shots</li>
+                            <li>Vaccination counseling</li>
+                            <li>Immunization records</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Vaccination Appointment</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">🏠</div>
+                    <h3>Home Visit Appointment</h3>
+                    <p>Medical consultation and treatment provided at the patient's home for those unable to visit the
+                        clinic.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>House call services</li>
+                            <li>Mobile medical equipment</li>
+                            <li>Home-based treatment</li>
+                            <li>Elderly and disabled care</li>
+                            <li>Post-operative home care</li>
+                            <li>Chronic disease management</li>
+                            <li>Family medicine services</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Home Visit</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">🧠</div>
+                    <h3>Teleconsultation (Online)</h3>
+                    <p>Virtual medical consultation through video calls or phone for convenient remote healthcare
+                        access.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Video consultation</li>
+                            <li>Phone consultation</li>
+                            <li>Digital prescriptions</li>
+                            <li>Online health records</li>
+                            <li>Remote monitoring</li>
+                            <li>Follow-up care</li>
+                            <li>Second opinion services</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Teleconsultation</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">🏥</div>
+                    <h3>Surgery Appointment</h3>
+                    <p>Pre-scheduled surgical procedures and operations performed by qualified surgeons in sterile
+                        environments.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Pre-operative assessment</li>
+                            <li>Anesthesia consultation</li>
+                            <li>Surgical planning</li>
+                            <li>Operating room facilities</li>
+                            <li>Post-operative care</li>
+                            <li>Surgical team coordination</li>
+                            <li>Recovery room services</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Surgery Appointment</a>
+                </div>
+
+                <div class="type-card">
+                    <div class="type-icon">👶</div>
+                    <h3>Maternity Appointment</h3>
+                    <p>Specialized care for pregnant women including prenatal check-ups, delivery planning, and
+                        postnatal care.</p>
+                    <div class="features-list">
+                        <ul>
+                            <li>Prenatal screening</li>
+                            <li>Ultrasound examinations</li>
+                            <li>Antenatal care</li>
+                            <li>Birth planning</li>
+                            <li>Labor and delivery support</li>
+                            <li>Postnatal care</li>
+                            <li>Newborn care education</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="book-btn">Book Maternity Appointment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+</script>
+</body>
+
+</html>
